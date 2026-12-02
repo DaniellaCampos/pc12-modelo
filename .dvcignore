@@ -1,0 +1,6 @@
+# Archivos que DVC debe ignorar al trackear datos/
+*.csv
+*.json
+*.md
+.DS_Store
+Thumbs.db

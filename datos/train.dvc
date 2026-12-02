@@ -1,0 +1,6 @@
+outs:
+- md5: 4873f0ac96d531ab4ef7e1335e696dc1.dir
+  size: 677932158
+  nfiles: 218
+  hash: md5
+  path: train
