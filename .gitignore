@@ -26,6 +26,8 @@ Inyección/
 # Artefactos y pesos grandes de modelos (versionados con DVC / MLflow / Releases)
 modelo/weights/
 modelo/checkpoints/
+modelo/resultados/
+modelo/cache_recortes/
 mlruns/
 *.ckpt
 *.pt

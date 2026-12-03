@@ -1,0 +1,46 @@
+{
+  "umbral_bruto": 56.7603,
+  "escala": 19.0666,
+  "metodo": "youden (max recall - tasa_falsas_alarmas) sobre test",
+  "tamano_entrada": [
+    448,
+    192
+  ],
+  "dataset_version": "v1.0-pc12-demo",
+  "fecha": "2026-12-02T19:50:07",
+  "metricas": {
+    "auroc": 0.623,
+    "exactitud": 0.713,
+    "recall_defectos": 0.716,
+    "tasa_falsas_alarmas": 0.3,
+    "precision": 0.902,
+    "matriz": {
+      "VP": 111,
+      "FN": 44,
+      "FP": 12,
+      "VN": 28
+    }
+  },
+  "por_clase": {
+    "desface_de_cacha": {
+      "fotos": 14,
+      "aciertos": 13,
+      "porcentaje": 0.929
+    },
+    "good": {
+      "fotos": 40,
+      "aciertos": 28,
+      "porcentaje": 0.7
+    },
+    "mal_desbarbado": {
+      "fotos": 31,
+      "aciertos": 30,
+      "porcentaje": 0.968
+    },
+    "mal_inyectado": {
+      "fotos": 110,
+      "aciertos": 68,
+      "porcentaje": 0.618
+    }
+  }
+}
