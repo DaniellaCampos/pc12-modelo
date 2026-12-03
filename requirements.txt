@@ -1,0 +1,16 @@
+# Entorno de entrenamiento del modelo PC12 (Persona 2) - Python 3.12
+#
+# PyTorch con GPU NVIDIA (RTX serie 50 necesita CUDA 12.8), instalar ANTES que el resto:
+#   python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# En Docker (solo CPU) usar --index-url https://download.pytorch.org/whl/cpu
+#
+# Luego:
+#   python -m pip install -r requirements.txt
+
+torch==2.11.0
+torchvision==0.26.0
+anomalib==2.8.0
+mlflow==3.18.0
+opencv-python==5.1.0.95
+pillow==13.0.0
+dvc==3.67.1
