@@ -84,11 +84,17 @@ def main() -> None:
     preparar_recortes(args.datos, args.recortes)
     print(f"Revisa los recortes en: {hoja_de_revision(args.recortes)}")
 
+    # Si existen fotos aumentadas (aumentar_datos.py), también se usan para aprender.
+    carpetas_normales = ["train/good"]
+    if (args.recortes / "train" / "aumentadas").exists():
+        carpetas_normales.append("train/aumentadas")
+        print("Usando también las fotos aumentadas.")
+
     # 2) Dónde están los recortes y cómo se preparan (reducirlos al TAMANO elegido).
     datos = Folder(
         name="pc12_inyectado",
         root=args.recortes,
-        normal_dir="train/good",        # para aprender: solo machetes buenos
+        normal_dir=carpetas_normales,   # para aprender: solo machetes buenos (+ aumentadas)
         normal_test_dir="test/good",    # para probar: buenos que el modelo nunca vio
         abnormal_dir="test/defect",     # para probar: con defecto (incluye sus 3 subcarpetas)
         augmentations=v2.Resize(TAMANO, antialias=True),
