@@ -23,6 +23,9 @@ Inyección/
 # PDFs de referencia del curso / internos (no subir al repo de código)
 *.pdf
 
+# Archivos comprimidos locales
+*.zip
+
 # Artefactos y pesos grandes de modelos (versionados con DVC / MLflow / Releases)
 modelo/weights/
 modelo/checkpoints/

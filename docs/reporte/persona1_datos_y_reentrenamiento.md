@@ -47,7 +47,7 @@ Las 575 imágenes corresponden a **24 machetes físicos** (`M01`–`M24`), abarc
 #### Control estricto contra fuga de datos (*data leakage*)
 La división `train/test` se realizó **por machete físico (`machete_id`) y nunca por fotografía individual**, evitando que distintas tomas de una misma pieza aparezcan simultáneamente en entrenamiento y evaluación [5]. Además, se verificó por marca de tiempo y apariencia visual que la pieza `M19` (cacha `A11-18` con remache central salido) fue fotografiada consecutivamente tanto con `iPhone 13` (10:52) como con `iPhone 14` (10:53); todas sus capturas se mantuvieron unificadas en `test`. De igual forma, `M03` y `M11` (ambas con etiqueta amarilla IMACASA) se asignaron juntas a `train`.
 
-Para la prueba en vivo con el catedrático se seleccionaron 4 imágenes nítidas de `test/` en `samples/`: una `OK` (`sample_01_ok.jpg`) y tres de defectos (`sample_02_defecto_mal_inyectado.jpg`, `sample_03_defecto_mal_desbarbado.jpg` y `sample_04_defecto_desface_cacha.jpg`).
+Para la prueba en vivo con el catedrático se seleccionaron 4 imágenes nítidas de `test/` en `samples/`: una `OK` real (`sample_01_ok.jpg`, `M07_IMG_5373`), dos con defecto claro (`sample_02_defecto_mal_inyectado.jpg`, `M13_IMG_2220`; y `sample_03_defecto_mal_desbarbado.jpg`, `M24_IMG_2870`) y un caso honesto de falla (`sample_04_caso_falla_ok.jpg`, `M04_IMG_5334`, pieza `OK` donde el modelo arroja falso rechazo por reflejos y escasez de datos).
 
 ---
 

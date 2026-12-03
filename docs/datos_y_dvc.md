@@ -25,10 +25,10 @@ datos/
     └── vista_oculta_*/        # 32 vistas donde el defecto está oculto en esa cara
 
 samples/                       # 4 imágenes de prueba en vivo para Persona 4 (Git)
-├── sample_01_ok.jpg
-├── sample_02_defecto_mal_inyectado.jpg
-├── sample_03_defecto_mal_desbarbado.jpg
-└── sample_04_defecto_desface_cacha.jpg
+├── sample_01_ok.jpg                      # M07_IMG_5373.jpg (OK real)
+├── sample_02_defecto_mal_inyectado.jpg   # M13_IMG_2220.jpg (DEFECTO: mal_inyectado)
+├── sample_03_defecto_mal_desbarbado.jpg  # M24_IMG_2870.jpg (DEFECTO: mal_desbarbado)
+└── sample_04_caso_falla_ok.jpg           # M04_IMG_5334.jpg (OK real donde el modelo falla → DEFECTO)
 ```
 
 ---
