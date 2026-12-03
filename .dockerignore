@@ -1,0 +1,10 @@
+# Solo entra a la imagen lo que el servicio necesita (nada de datos/ ni .env)
+*
+!requirements.txt
+!requirements-api.txt
+!app
+!modelo
+modelo/weights
+modelo/resultados
+modelo/cache_recortes
+**/__pycache__
