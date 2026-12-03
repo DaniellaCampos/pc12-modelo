@@ -29,6 +29,8 @@ modelo/checkpoints/
 modelo/resultados/
 modelo/cache_recortes/
 mlruns/
+mlartifacts/
+mlflow.db
 *.ckpt
 *.pt
 *.pth
