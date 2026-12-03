@@ -18,9 +18,9 @@ RUN grep -E '^(anomalib|opencv-python)==' requirements.txt > /tmp/modelo.txt \
 # La carpeta se crea antes: si la crea ADD, hereda el chmod 644 y el usuario no puede entrar
 RUN mkdir -p modelo/weights
 
-# Pesos del release v1.0-modelo. Si cambian, la construcción falla por el hash.
-ADD --chmod=644 --checksum=sha256:ff00557236fb46f7fe97da19fd234cdbf15e6f60b87f7fb9a3b448ee5f7074a7 \
-    https://github.com/DaniellaCampos/pc12-modelo/releases/download/v1.0-modelo/patchcore_pc12.ckpt \
+# Pesos del release v1.1-modelo (recorte de cacha mejorado). Si cambian, la construcción falla por el hash.
+ADD --chmod=644 --checksum=sha256:7d67cc6ed7bea37940018e02fea44ebe57547c84ccdd2c86bfc43145bb2a2425 \
+    https://github.com/DaniellaCampos/pc12-modelo/releases/download/v1.1-modelo/patchcore_pc12.ckpt \
     modelo/weights/patchcore_pc12.ckpt
 
 # Cargar el modelo una vez deja en la imagen la red base que Anomalib descarga
@@ -29,7 +29,7 @@ RUN python -c "from modelo.inferencia import cargar_modelo; cargar_modelo()"
 
 COPY app app
 
-ENV HF_HUB_OFFLINE=1 MODELO_BACKEND=real MODELO_NOMBRE=PatchCore MODELO_VERSION=v1.0-modelo
+ENV HF_HUB_OFFLINE=1 MODELO_BACKEND=real MODELO_NOMBRE=PatchCore MODELO_VERSION=v1.1-modelo
 
 RUN useradd --create-home servicio
 USER servicio

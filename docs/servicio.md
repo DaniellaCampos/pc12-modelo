@@ -42,11 +42,11 @@ curl.exe -i -u "imacasa:<PASSWORD>" -F "file=@samples/sample_03_defecto_mal_desb
 curl.exe -i -u "imacasa:<PASSWORD>" -F "file=@samples/sample_04_caso_falla_ok.jpg" https://<URL>/predict
 ```
 
-Códigos esperados: 200, 401 y luego 200 en todos. Veredictos con `v1.0-modelo`: OK, DEFECTO, DEFECTO y DEFECTO. El último es un **falso rechazo conocido**: la pieza está buena.
+Códigos esperados: 200, 401 y luego 200 en todos. Veredictos con `v1.1-modelo`: OK, DEFECTO y DEFECTO en las tres primeras. La cuarta es el **caso honesto de falla** elegido en `samples/` (ver `docs/datos_y_dvc.md`).
 
 ## Modelo
 
-La imagen incluye PatchCore (`v1.0-modelo`). Los pesos se descargan del release de GitHub durante la construcción y se verifican por hash. Para cambiar de modelo, actualizar en el `Dockerfile` la URL, el hash y `MODELO_VERSION`.
+La imagen incluye PatchCore (`v1.1-modelo`). Los pesos se descargan del release de GitHub durante la construcción y se verifican por hash. Para cambiar de modelo, actualizar en el `Dockerfile` la URL, el hash y `MODELO_VERSION`.
 
 Para desarrollar sin el modelo, poner `MODELO_BACKEND=prueba`: los resultados son **inventados** y `/info` lo indica como `modelo-de-prueba`. Las pruebas de `pytest` usan ese modo.
 

@@ -49,7 +49,43 @@ def _mascara_cacha(rgb: np.ndarray) -> np.ndarray | None:
         return area * (0.3 if bordes >= 2 else 1.0)  # castiga manchas pegadas a las esquinas
 
     mejor = max(range(1, n), key=puntaje)
-    return (etiquetas == mejor).astype(np.uint8) * 255
+    mascara = (etiquetas == mejor).astype(np.uint8) * 255
+    return _crecer_si_delgada(hsv, mascara)
+
+
+def _crecer_si_delgada(hsv: np.ndarray, mascara: np.ndarray) -> np.ndarray:
+    """Si la mancha salió como una tira delgada, la agranda hacia el gris claro pegado a ella.
+
+    Pasa con cachas de plástico gris más claro (por ejemplo M04): solo se detecta
+    la sombra del borde y el recorte queda como una tira fina. En ese caso se
+    aceptan también grises más claros (V < 165) que estén pegados a la tira, con un
+    límite (máximo 6 veces el área original) para no comerse la hoja ni la mesa.
+    """
+    contornos, _ = cv2.findContours(mascara, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    (_, (w, h), _) = cv2.minAreaRect(max(contornos, key=cv2.contourArea))
+    if max(w, h) / max(1.0, min(w, h)) <= 5:  # proporción normal de cacha: no se toca
+        return mascara
+
+    s, v = hsv[..., 1].astype(np.int16), hsv[..., 2].astype(np.int16)
+    gris = ((s < 70) & (v < 165)).astype(np.uint8) * 255
+    gris = cv2.morphologyEx(gris, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    gris = cv2.morphologyEx(gris, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    gris = cv2.bitwise_or(gris, mascara)
+
+    n, etiquetas, stats, _ = cv2.connectedComponentsWithStats(gris)
+    ids, cuenta = np.unique(etiquetas[mascara > 0], return_counts=True)
+    cuenta, ids = cuenta[ids > 0], ids[ids > 0]
+    if len(ids) == 0:
+        return mascara
+    zona = ids[np.argmax(cuenta)]
+    if stats[zona, 4] > 6 * (mascara > 0).sum():  # creció demasiado: mejor quedarse con la tira
+        return mascara
+
+    nueva = (etiquetas == zona).astype(np.uint8) * 255
+    contornos, _ = cv2.findContours(nueva, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    rellena = np.zeros_like(nueva)
+    cv2.drawContours(rellena, contornos, -1, 255, cv2.FILLED)  # rellena los huecos (remaches, logo)
+    return rellena
 
 
 def recortar_cacha(imagen: Image.Image) -> tuple[Image.Image, np.ndarray]:
