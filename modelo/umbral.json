@@ -1,46 +1,46 @@
 {
-  "umbral_bruto": 56.7603,
-  "escala": 19.0666,
+  "umbral_bruto": 54.9543,
+  "escala": 19.7845,
   "metodo": "youden (max recall - tasa_falsas_alarmas) sobre test",
   "tamano_entrada": [
     448,
     192
   ],
   "dataset_version": "v1.0-pc12-demo",
-  "fecha": "2026-12-02T19:50:07",
+  "fecha": "2026-12-03T14:56:27",
   "metricas": {
-    "auroc": 0.623,
-    "exactitud": 0.713,
-    "recall_defectos": 0.716,
-    "tasa_falsas_alarmas": 0.3,
-    "precision": 0.902,
+    "auroc": 0.72,
+    "exactitud": 0.754,
+    "recall_defectos": 0.761,
+    "tasa_falsas_alarmas": 0.275,
+    "precision": 0.915,
     "matriz": {
-      "VP": 111,
-      "FN": 44,
-      "FP": 12,
-      "VN": 28
+      "VP": 118,
+      "FN": 37,
+      "FP": 11,
+      "VN": 29
     }
   },
   "por_clase": {
     "desface_de_cacha": {
       "fotos": 14,
-      "aciertos": 13,
-      "porcentaje": 0.929
+      "aciertos": 14,
+      "porcentaje": 1.0
     },
     "good": {
       "fotos": 40,
-      "aciertos": 28,
-      "porcentaje": 0.7
+      "aciertos": 29,
+      "porcentaje": 0.725
     },
     "mal_desbarbado": {
       "fotos": 31,
-      "aciertos": 30,
-      "porcentaje": 0.968
+      "aciertos": 31,
+      "porcentaje": 1.0
     },
     "mal_inyectado": {
       "fotos": 110,
-      "aciertos": 68,
-      "porcentaje": 0.618
+      "aciertos": 73,
+      "porcentaje": 0.664
     }
   }
 }
