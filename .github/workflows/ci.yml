@@ -1,0 +1,41 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Linter
+        run: ruff check
+      - name: Pruebas del contrato
+        run: pytest
+
+  docker:
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir la imagen
+        run: docker build -t pc12-api:${{ github.sha }} .
+      - name: Mostrar el tamaño de la imagen
+        run: docker images pc12-api
+      - name: Verificar /health en el contenedor
+        run: |
+          docker run -d --name pc12 -p 8000:8000 -e API_PASSWORD=solo-para-ci pc12-api:${{ github.sha }}
+          curl --fail --retry 60 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+      - name: Verificar /predict con el modelo real
+        run: docker exec pc12 python -m app.verificar
+      - name: Logs si algo falla
+        if: failure()
+        run: docker logs pc12
