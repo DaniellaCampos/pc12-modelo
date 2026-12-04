@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMACASA · Inspección PC12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top" id="top">
+    <img class="logo" src="assets/logo-imacasa.png" alt="IMACASA">
+    <label class="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar pieza, fecha o veredicto..." aria-label="Buscar en el historial" autocomplete="off">
+    </label>
+    <div class="top-right">
+      <button id="btnConn" class="svc" type="button" aria-label="Abrir conexión"><span id="dot" class="dot"></span><span id="connText">Modo de prueba</span></button>
+      <div class="user"><div class="avatar">OP</div><div><b>Operario de planta</b><span>Estación PC12 · Turno A</span></div></div>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="railwrap">
+      <aside class="rail" aria-label="Menú principal">
+        <nav class="nav">
+          <a href="#top" class="on" data-nav aria-label="Panel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg><span class="lbl">Panel</span></a>
+          <a href="#sec-insp" data-nav aria-label="Inspección"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg><span class="lbl">Inspección</span></a>
+          <a href="#sec-hist" data-nav aria-label="Historial"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg><span class="lbl">Historial</span></a>
+          <a href="#sec-est" data-nav aria-label="Estaciones"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v6H3zM3 14h18v6H3z"/></svg><span class="lbl">Estaciones</span></a>
+        </nav>
+        <div class="spacer"></div>
+        <button type="button" class="nav-btn" id="railConn" aria-label="Conexión"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 01-10 0zM12 16v5"/></svg><span class="lbl">Conexión</span></button>
+      </aside>
+    </div>
+
+    <main class="main">
+      <div id="banner" class="banner" role="status" hidden></div>
+
+      <section class="panel">
+        <div class="head">
+          <div>
+            <h1>Inspección PC12 Inyectado</h1>
+            <p class="sub">Sube la foto de una pieza y recibe el veredicto con la zona sospechosa marcada. Cada inspección queda guardada.</p>
+          </div>
+          <div class="actions">
+            <label class="btn-primary" id="btnUpload" tabindex="0">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="uploadText">Subir foto</span>
+              <input id="file" type="file" accept="image/*" hidden>
+            </label>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi kpi-main"><div class="k-t">Piezas inspeccionadas</div><div class="k-n" id="kTotal">0</div><div class="k-s" id="kRange">Hoy</div></div>
+          <div class="kpi"><div class="k-t">Piezas OK</div><div class="k-n ok" id="kOk">0</div><div class="k-s ok" id="kOkPct">—</div></div>
+          <div class="kpi"><div class="k-t">Con defecto</div><div class="k-n bad" id="kDef">0</div><div class="k-s bad">Para revisión de QA</div></div>
+          <div class="kpi"><div class="k-t">Tiempo de inferencia</div><div class="k-n"><span id="kMs">—</span><span class="unit"> ms</span></div><div class="k-s muted">De la pieza seleccionada</div></div>
+        </div>
+
+        <div class="row" id="sec-insp">
+          <div class="card grow2">
+            <div class="card-head">
+              <div class="card-title" id="pieceTitle">Sin inspecciones todavía</div>
+              <span class="badge" id="whenBadge" hidden></span>
+            </div>
+            <div class="stage" id="stage">
+              <div class="empty" id="empty">
+                <p>Arrastra una foto aquí o usa <b>Subir foto</b>.</p>
+                <div class="samples" id="samples"></div>
+              </div>
+              <div class="canvas" id="canvas" hidden>
+                <img id="photo" alt="Foto de la pieza inspeccionada">
+                <svg id="overlay" aria-hidden="true"></svg>
+                <div class="scan" id="scan" hidden></div>
+              </div>
+            </div>
+            <div class="note" id="stageNote">Las cajas se dibujan con las coordenadas de <b>detections</b>, en píxeles de la foto original.</div>
+          </div>
+
+          <div class="col">
+            <div class="card">
+              <div class="card-sub">Veredicto</div>
+              <div class="verdict-row"><span class="verdict" id="verdict">—</span><span class="pill" id="pill">Sin datos</span></div>
+              <div class="conf-row"><span>Confianza</span><b id="confText">—</b></div>
+              <div class="bar"><div id="confBar"></div></div>
+            </div>
+            <div class="card dark">
+              <div class="dark-label">ZONAS DETECTADAS</div>
+              <div id="zones"><div class="zone-empty">Aún no hay resultado.</div></div>
+              <button type="button" id="tgJson" class="btn-line" aria-expanded="false">Ver respuesta técnica</button>
+              <pre id="json" hidden></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card grow12">
+            <div class="card-title">Piezas por día</div>
+            <div class="bars" id="bars" role="group" aria-label="Piezas inspeccionadas en los últimos 7 días"></div>
+            <div class="note">Últimos 7 días. En rojo, el día con más piezas con defecto.</div>
+          </div>
+          <div class="card grow1">
+            <div class="card-title">Resultado del periodo</div>
+            <svg class="gauge" viewBox="0 0 200 120" role="img" aria-label="Porcentaje de piezas OK frente a piezas con defecto">
+              <path d="M20 100 A80 80 0 0 1 180 100" class="g-track"/>
+              <path id="gOk" d="M20 100 A80 80 0 0 1 180 100" class="g-ok"/>
+              <path id="gDef" d="M20 100 A80 80 0 0 1 180 100" class="g-def"/>
+              <text id="gPct" x="100" y="88" text-anchor="middle" class="g-pct">—</text>
+              <text x="100" y="106" text-anchor="middle" class="g-lbl">piezas OK</text>
+            </svg>
+            <div class="legend"><span><i class="l-ok"></i>OK · <b id="lOk">0</b></span><span><i class="l-def"></i>Defecto · <b id="lDef">0</b></span></div>
+          </div>
+          <div class="card grow12" id="sec-hist">
+            <div class="card-head">
+              <div class="card-title">Historial</div>
+              <button type="button" id="btnClear" class="btn-del-all">Borrar todo</button>
+            </div>
+            <div class="chips" role="group" aria-label="Periodo del historial">
+              <button type="button" class="chip" data-r="hoy">Hoy</button>
+              <button type="button" class="chip" data-r="7d">7 días</button>
+              <button type="button" class="chip" data-r="todo">Todo</button>
+            </div>
+            <ul class="history" id="history"><li class="muted">Todavía no hay inspecciones.</li></ul>
+            <div class="note" id="dbNote">Se guarda en este navegador.</div>
+          </div>
+          <div class="card grow1" id="sec-est">
+            <div class="card-title">Estaciones de la planta</div>
+            <div class="stations">
+              <div class="st on"><b>PC12</b><span>Inyectado</span><em>Activa</em></div>
+              <div class="st"><b>PC08</b><span>Estación futura</span><em>Próxima fase</em></div>
+              <div class="st"><b>PC10</b><span>Estación futura</span><em>Próxima fase</em></div>
+            </div>
+            
+          </div>
+
+        </div>
+
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="connForm">
+    <h2>Conexión con el servicio</h2>
+    <label>Modo
+      <select id="fMode"><option value="mock">Prueba (respuestas simuladas)</option><option value="real">Servicio real</option></select>
+    </label>
+    <label>URL del servicio
+      <input id="fUrl" placeholder="Déjala vacía si usas el servidor local" autocomplete="off">
+    </label>
+    <label>Autenticación
+      <select id="fAuth"><option value="none">Ninguna</option><option value="basic">Usuario y contraseña (Basic)</option><option value="bearer">Token (Bearer)</option><option value="apikey">Clave (X-API-Key)</option></select>
+    </label>
+    <label id="lUser">Usuario<input id="fUser" autocomplete="off"></label>
+    <label id="lSecret">Contraseña o clave
+      <span class="pw"><input id="fSecret" type="password" autocomplete="off"><button type="button" id="fShow" class="btn-ghost sm">Mostrar</button></span>
+    </label>
+    <p class="hint">Las credenciales solo se guardan en esta pestaña del navegador, no en el repositorio.</p>
+    <p class="hint" id="connInfo"></p>
+    <div class="dlg-actions"><button type="button" id="fCancel" class="btn-ghost">Cancelar</button><button type="submit" class="btn-primary-b" value="ok">Guardar y probar</button></div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
